@@ -1,15 +1,17 @@
 """Tests for batched SMILES -> 3D structure generation.
 
 No mocking — real RDKit and morfeus throughout, matching the rest of the suite.
-Tests pin ``device="cpu"`` and pass a small ``n_confs`` so they stay fast: the
-default CONF_BUDGET generates 50-300 conformers per molecule, which is far more
-work than any of these assertions need.
+Tests pin ``device="cpu"`` (apart from one nvMolKit check) and pass a small
+``n_confs`` so they stay fast: the default CONF_BUDGET generates 50-300
+conformers per molecule, which is far more work than any of these assertions
+need.
 """
 
 import copy
 
 import numpy as np
 import pytest
+from conftest import DEVICE, requires_gpu
 
 from gpuma.config import Config, load_config_from_file
 from gpuma.conformer_generation.embed import (
@@ -624,6 +626,17 @@ def test_cuda_request_falls_back_to_cpu_when_unavailable(cpu_config):
 
     assert isinstance(structure, Structure)
     assert structure.n_atoms == 9
+
+
+@requires_gpu
+def test_gpu_backend_runs_without_cpu_fallback(cpu_config):
+    """nvMolKit embeds and minimizes (MMFF94 and UFF) on the GPU."""
+    cpu_config.technical.device = DEVICE
+    results = generate_ensembles(
+        [ETHANOL, UFF_ONLY], 3, cpu_config, n_confs=8, allow_cpu_fallback=False
+    )
+
+    assert all(conformers for conformers in results)
 
 
 def test_allow_cpu_fallback_false_surfaces_gpu_failure(cpu_config):

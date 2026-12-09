@@ -913,12 +913,12 @@ requires-dist = [
     { name = "mkdocstrings-python", marker = "extra == 'dev'", specifier = "==2.0.11" },
     { name = "morfeus-ml", specifier = "==0.8.0" },
     { name = "nvalchemi-toolkit-ops", specifier = "==0.6.0" },
-    { name = "nvmolkit", specifier = "==0.8.0" },
+    { name = "nvmolkit", specifier = "==0.5.1" },
     { name = "orb-models", specifier = "==0.6.2" },
     { name = "pip-tools", marker = "extra == 'dev'", specifier = "==7.7.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.2.0" },
     { name = "pyyaml", specifier = "==6.0.4" },
-    { name = "rdkit", specifier = "==2026.9.2" },
+    { name = "rdkit", specifier = "==2026.3.1" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.17.6" },
     { name = "scipy", specifier = "==1.18.1" },
     { name = "sevenn", extras = ["torchsim"], specifier = "==0.13.0" },
@@ -2057,16 +2057,17 @@ wheels = [
 
 [[package]]
 name = "nvmolkit"
-version = "0.8.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "nvidia-cuda-runtime-cu12" },
     { name = "rdkit" },
     { name = "torch" },
+    { name = "triton" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/b2/6049f333b024076628ccdbba140fb712b314b6d7216f0a201d658f9c0780/nvmolkit-0.8.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:24b3e9ba65b6ca797f21000938e7fa96ea364d8af89b7f8e347dee3f38057754", size = 73640960, upload-time = "2026-11-30T19:01:13.864Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/66/9255051182fd231d5abe4c53078625122e34ae2a8c6e5d62682b532fb41e/nvmolkit-0.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4f253a97cf15b93d4024115f0798167875796dfbd977b16f3fbbd2ed75acd1dc", size = 71612262, upload-time = "2026-06-25T20:17:54.75Z" },
 ]
 
 [[package]]
@@ -2622,17 +2623,17 @@ wheels = [
 
 [[package]]
 name = "rdkit"
-version = "2026.9.2"
+version = "2026.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "pillow" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/87/67/9a52d6a8ffb615733ea2d44cfa0b014b701bb29bbb86951f692a0bb9a924/rdkit-2026.9.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:1278e04754104f5ddcf52d1de599380917e1e958699ae0bb4c0500fba74aef4f", size = 24610997, upload-time = "2026-11-11T14:34:54.876Z" },
-    { url = "https://files.pythonhosted.org/packages/19/36/f2b5c1db21380fe8c59d5d6eba6b10134a7c9e0c0f415cd47d99b32f8d70/rdkit-2026.9.2-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:a45f8d62b127af11895131eb4a0739dfcb5457e902dc374c9b611cf2721688e8", size = 28065505, upload-time = "2026-11-11T14:34:58.279Z" },
-    { url = "https://files.pythonhosted.org/packages/4a/9d/b16df09ec2ba2be7bd2156b4e3beae425a6f9ee7de7c8453c831181e850d/rdkit-2026.9.2-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:88a601d6627ca197e8cba0a1aae492f100e114b5eda739b27322514c39c39b92", size = 29550781, upload-time = "2026-11-11T14:35:02.143Z" },
-    { url = "https://files.pythonhosted.org/packages/61/3d/1ebab5edad1078e0a182f18c6bb66d1e102ff825d7d509c764ab766c0e35/rdkit-2026.9.2-cp312-cp312-win_amd64.whl", hash = "sha256:3814340275371b8fed18948ecbf4c45e0c7ce03fee6b609b76b27743fe9dd567", size = 25410207, upload-time = "2026-11-11T14:35:05.47Z" },
+    { url = "https://files.pythonhosted.org/packages/49/b8/b63e73f8849e90b673965e581e53a2b2620aa3be25e8e3bfce72f5f6c10f/rdkit-2026.3.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:14e050ffa5d6c5b6b8c87435888c017dcc9fb1fde763f5a49c78bb331aac8c8b", size = 29903263, upload-time = "2026-04-05T11:26:45.301Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/b3/e6b7c7da20fa18c8924fc19c86300431ae5b57892b752aad7289c47f883f/rdkit-2026.3.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:7b2480bdbbf8d20cf857a635a40de249a97d619a5ae270d840771cc6bdb4979c", size = 35499474, upload-time = "2026-04-05T11:26:49.328Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/db/5b1cddbcf0f44e74d1a7756d0c3551c7507d05656a2ac55e6d0d17f69f04/rdkit-2026.3.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:a84112a2f33256789319e1142f005f19333161549b1b3e86a0945d6545ace851", size = 36996740, upload-time = "2026-04-05T11:26:53.113Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/bf/6441076139ce0dbcb063f2fe1d89a5a3a2179215c459932865c088bb4668/rdkit-2026.3.1-cp312-cp312-win_amd64.whl", hash = "sha256:8be158d43c7f5a31822a8195e6f036e4227a085d3029636a815a00f6ec3dfa5e", size = 24536311, upload-time = "2026-04-05T11:26:57.109Z" },
 ]
 
 [[package]]

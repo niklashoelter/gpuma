@@ -23,7 +23,7 @@ dependencies = [
   "torch-sim-atomistic==0.7.0",
   "fairchem-core==2.26.0",
   "morfeus-ml==0.8.0",
-  "rdkit==2026.9.2",
+  "rdkit==2026.3.1",
   "tables==3.11.1",
   "scipy==1.18.1",
   "hf_xet==1.8.2",
@@ -32,7 +32,7 @@ dependencies = [
   "nvalchemi-toolkit-ops==0.6.0",
   "warp-lang==1.17.0",
   "sevenn[torchsim]==0.13.0",
-  "nvmolkit==0.8.0",
+  "nvmolkit==0.5.1",
   "aimnet[ase]==0.2.6"
 ]
 
