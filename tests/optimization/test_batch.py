@@ -6,7 +6,7 @@ from gpuma.config import Config
 from gpuma.optimizer import optimize_structure_batch
 from gpuma.structure import Structure
 
-from conftest import DEVICE, MULTI_XYZ, SMALL_BATCH_XYZ, requires_gpu
+from conftest import DEVICE, MULTI_XYZ, SMALL_BATCH_XYZ, requires_gpu, requires_hf_token
 
 
 class TestOptimizeSequential:
@@ -578,6 +578,43 @@ class TestBatchFailures:
             max_steps=3,
         )
         assert [r.converged for r in results] == [False, False]
+
+
+@requires_gpu
+class TestBatchPathPerBackend:
+    """Each backend's torch-sim model takes a multi-system batch.
+
+    optimize_structure_batch retries a failed batch one structure at a time, which
+    hides a backend that breaks on batches, so these call _optimize_batch directly.
+    """
+
+    @pytest.mark.parametrize(
+        "model_type,model_name",
+        [
+            ("orb", "orb_v3_direct_omol"),
+            ("sevennet", "7net-0"),
+            ("aimnet", "aimnet2"),
+            pytest.param("fairchem", "uma-s-1p2p1-ft-d4rev", marks=requires_hf_token),
+        ],
+    )
+    @pytest.mark.parametrize("probe", [False, True], ids=["whole-job", "probe"])
+    def test_multi_system_batch(
+        self, monkeypatch, methane, ethanol, model_type, model_name, probe
+    ):
+        from gpuma import optimizer as opt
+
+        if probe:
+            monkeypatch.setattr(opt, "_whole_job_memory_scaler", lambda *args: None)
+        config = Config({
+            "optimization": {
+                "batch_optimization_mode": "batch",
+                "force_convergence_criterion": 0.5,
+            },
+            "model": {"model_type": model_type, "model_name": model_name},
+            "technical": {"device": DEVICE, "max_atoms_to_try": 1000},
+        })
+        results = opt._optimize_batch([methane, ethanol, ethanol], config)
+        assert all(r is not None and r.energy is not None for r in results)
 
 
 class TestInputValidation:

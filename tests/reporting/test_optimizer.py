@@ -201,7 +201,6 @@ def test_torchsim_actual_callback_attribution_and_budget_mutation(
     )
     install("torch_sim.autobatching", InFlightAutoBatcher=Batcher)
     install("torch_sim.typing", SystemExtras=types.SimpleNamespace(CHARGE="charge", SPIN="spin"))
-    install("gpuma.autobatching", install_chunked_edge_scalers=lambda: None)
     monkeypatch.setattr(optimizer, "_get_cached_torchsim_model", lambda config: object())
     monkeypatch.setattr(optimizer, "_whole_job_memory_scaler", lambda *args: 1)
     monkeypatch.setattr(optimizer, "_memory_scales_with", lambda config: "n_atoms")

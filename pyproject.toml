@@ -18,22 +18,22 @@ classifiers = [
 ]
 
 dependencies = [
-  "ase==3.29.0",
+  "ase==3.30.0",
   "torch==2.13.0",
-  "torch-sim-atomistic==0.6.2",
-  "fairchem-core==2.25.0",
+  "torch-sim-atomistic==0.7.0",
+  "fairchem-core==2.26.0",
   "morfeus-ml==0.8.0",
-  "rdkit==2026.3.6",
+  "rdkit==2026.9.2",
   "tables==3.11.1",
   "scipy==1.18.1",
-  "hf_xet==1.8.0",
-  "pyyaml==6.0.3",
+  "hf_xet==1.8.2",
+  "pyyaml==6.0.4",
   "orb-models==0.6.2",
-  "nvalchemi-toolkit-ops==0.5.0",
+  "nvalchemi-toolkit-ops==0.6.0",
   "warp-lang==1.17.0",
   "sevenn[torchsim]==0.13.0",
-  "nvmolkit==0.7.0",
-  "aimnet[ase,torchsim]==0.2.6"
+  "nvmolkit==0.8.0",
+  "aimnet[ase]==0.2.6"
 ]
 
 [project.optional-dependencies]
@@ -41,12 +41,12 @@ dev = [
     "pytest==9.2.0",
     "build==1.6.1",
     "twine==6.2.0",
-    "pip-tools==7.6.2",
-    "ruff==0.17.4",
+    "pip-tools==7.7.0",
+    "ruff==0.17.6",
     "mkdocs==1.6.1",
-    "mkdocs-material==9.8.1",
+    "mkdocs-material==9.8.2",
     "mkdocstrings[python]==1.0.8",
-    "mkdocstrings-python==2.0.10",
+    "mkdocstrings-python==2.0.11",
     "mkdocs-llmstxt==0.5.1"
 ]
 
