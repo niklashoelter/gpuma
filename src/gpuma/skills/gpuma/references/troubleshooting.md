@@ -16,6 +16,7 @@ read the end of the log (stderr).
 | Warning `No --config given` | No config file, so the defaults (UMA) are used | Always pass `-c config.json` |
 | Hugging Face authentication or "gated repo" error | UMA without a token, or license not accepted | See gpu-node.md, or use ORB |
 | Exit 1 with an `IndexError` inside `warp`, or `gpuma doctor` reports `warp` FAIL | The installed warp-lang build needs a newer NVIDIA driver | Tell the user; the environment needs a warp-lang version built for the installed driver |
+| `gpuma doctor` reports `nvmolkit` WARN, or the log says `GPU embedding unavailable ... falling back to CPU` | torch was installed for CUDA 12.6 or older; nvMolKit needs CUDA runtime 12.8 or newer | Conformer generation still works, only slower on the CPU; tell the user and show the doctor's reinstall hint |
 | CUDA out of memory, "Failed to allocate" | GPU too full or shared | Lower `technical.max_memory_padding` to `0.8`; pick a freer GPU |
 | `model_modal` error with SevenNet | Multi-modal checkpoint | Set `model.model_modal` |
 | Exit 3, `Element(s) ... not supported by aimnet2` | AIMNet2 covers 14 main-group elements | Use ORB or UMA for that structure |

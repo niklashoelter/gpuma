@@ -220,8 +220,9 @@ key's type, default and allowed values.
 ## Environment checks
 
 `gpuma doctor` checks the environment without loading a model: CUDA, the free
-memory of each GPU, the configured device, the Hugging Face token (for UMA
-models), the model cache and the installed agent skill. It prints the GPU with
+memory of each GPU, whether warp and nvMolKit can use the GPU, the configured
+device, the Hugging Face token (for UMA models), the model cache and the
+installed agent skill. It prints the GPU with
 the most free memory as the recommended device and exits with 1 if any check
 fails.
 

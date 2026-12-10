@@ -123,14 +123,18 @@ def _check_cuda(wants_cuda: bool) -> Check:
         detail += f" (this torch build targets CUDA {torch.version.cuda}; the driver is too old)"
         hint = "Update the NVIDIA driver; gpuma pins torch, which has no build for an older CUDA."
         if int(torch.version.cuda.split(".")[0]) >= 13:
-            # The same version is already installed, so a plain install is a no-op.
-            spec = f"torch=={torch.__version__.split('+')[0]}"
-            index = "--index-url https://download.pytorch.org/whl/cu129"
-            hint = (
-                f"Reinstall torch for CUDA 12.9: pip install --force-reinstall {spec} {index} "
-                f"(uv: uv pip install --reinstall-package torch {spec} {index})"
-            )
+            hint = f"Reinstall torch for CUDA 12.9: {_torch_reinstall_command()}"
     return Check("cuda", "fail" if wants_cuda else "warn", detail, hint=hint)
+
+
+def _torch_reinstall_command() -> str:
+    # The same version is already installed, so a plain install is a no-op.
+    spec = f"torch=={torch.__version__.split('+')[0]}"
+    index = "--index-url https://download.pytorch.org/whl/cu129"
+    return (
+        f"pip install --force-reinstall {spec} {index} "
+        f"(uv: uv pip install --reinstall-package torch {spec} {index})"
+    )
 
 
 def _driver_too_old() -> bool:
@@ -183,6 +187,26 @@ def _check_warp() -> Check | None:
             "install a warp-lang version built for this driver's CUDA version."
         ),
     )
+
+
+def _check_nvmolkit() -> Check | None:
+    """nvMolKit runs GPU conformer generation; it needs CUDA runtime 12.8 or newer."""
+    if not torch.cuda.is_available():
+        return None
+    name = f"nvMolKit {_dist_version('nvmolkit')}"
+    try:
+        import nvmolkit.embedMolecules  # noqa: F401
+    except (ImportError, OSError) as exc:
+        return Check(
+            "nvmolkit",
+            "warn",
+            f"{name} does not load ({exc}); SMILES embedding falls back to the CPU",
+            hint=(
+                "nvMolKit needs torch's CUDA 12.9 build. Reinstall torch for CUDA 12.9: "
+                f"{_torch_reinstall_command()}"
+            ),
+        )
+    return Check("nvmolkit", "ok", f"{name} loads; SMILES embedding runs on the GPU")
 
 
 def _check_device(config: Config) -> tuple[Check, str | None]:
@@ -256,6 +280,7 @@ def run_checks(config: Config) -> list[Check]:
         _check_cuda(wants_cuda),
         _check_gpus(resolved),
         _check_warp(),
+        _check_nvmolkit(),
         device_check,
         _check_hf_token(config),
         _check_model_cache(config),
