@@ -125,9 +125,9 @@ def _check_cuda(wants_cuda: bool) -> Check:
         if int(torch.version.cuda.split(".")[0]) >= 13:
             # The same version is already installed, so a plain install is a no-op.
             spec = f"torch=={torch.__version__.split('+')[0]}"
-            index = "--index-url https://download.pytorch.org/whl/cu126"
+            index = "--index-url https://download.pytorch.org/whl/cu129"
             hint = (
-                f"Reinstall torch for CUDA 12.6: pip install --force-reinstall {spec} {index} "
+                f"Reinstall torch for CUDA 12.9: pip install --force-reinstall {spec} {index} "
                 f"(uv: uv pip install --reinstall-package torch {spec} {index})"
             )
     return Check("cuda", "fail" if wants_cuda else "warn", detail, hint=hint)

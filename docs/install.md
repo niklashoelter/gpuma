@@ -21,10 +21,10 @@ to get the install command matching your platform and CUDA version. Keep
 `torch==2.13.0`, which gpuma pins, and only change the `cuXXX` index, e.g.:
 
 ```bash
-pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 ```
 
-The `cu126` build runs on NVIDIA drivers from 525 on. The default PyPI build of
+The `cu129` build runs on NVIDIA drivers from 525 on. The default PyPI build of
 torch 2.13 targets CUDA 13 and needs driver 580 or newer.
 
 Then install GPUMA. pip keeps the installed torch 2.13.0; any other torch
@@ -49,7 +49,7 @@ environment.
 
 SMILES → 3D conversion can run on the GPU via
 [nvMolKit](https://nvidia-bionemo.github.io/nvMolKit/), which is a core
-dependency and installs automatically from PyPI (it pins `rdkit==2026.3.1`
+dependency and installs automatically from PyPI (it pins `rdkit==2026.9.2`
 to match the RDKit build it is linked against, so no extra package index is
 needed). The backend is selected by `technical.device`: a CUDA device uses
 nvMolKit, otherwise the CPU (morfeus) backend is used. The GPU path needs an
@@ -66,7 +66,7 @@ installs and the CPU backend is used.
   # activate the environment
 
   # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-  uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
   # install gpuma from PyPI inside the environment
   uv pip install gpuma
@@ -79,7 +79,7 @@ installs and the CPU backend is used.
   conda activate gpuma-py312
 
   # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-  pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
   # install gpuma from PyPI inside the environment
   pip install gpuma
@@ -96,7 +96,7 @@ git clone https://github.com/niklashoelter/gpuma.git
 cd gpuma
 
 # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
 # install using (uv) pip
 uv pip install .

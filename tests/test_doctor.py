@@ -61,7 +61,7 @@ def test_old_driver_names_torch_build(no_cuda, monkeypatch):
     monkeypatch.setattr(torch.version, "cuda", "13.0")
     monkeypatch.setattr(torch.cuda, "init", init)
     check = _by_name(run_checks(_orb("cuda")))["cuda"]
-    assert "driver is too old" in check.detail and "cu126" in check.hint
+    assert "driver is too old" in check.detail and "cu129" in check.hint
     assert "--force-reinstall" in check.hint and "--reinstall-package torch" in check.hint
 
 
@@ -72,7 +72,7 @@ def test_old_driver_with_cuda12_build_suggests_driver_update(no_cuda, monkeypatc
     monkeypatch.setattr(torch.version, "cuda", "12.6")
     monkeypatch.setattr(torch.cuda, "init", init)
     check = _by_name(run_checks(_orb("cuda")))["cuda"]
-    assert "driver is too old" in check.detail and "cu126" not in check.hint
+    assert "driver is too old" in check.detail and "cu129" not in check.hint
     assert check.hint.startswith("Update the NVIDIA driver")
 
 
