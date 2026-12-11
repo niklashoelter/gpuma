@@ -21,10 +21,10 @@ GPUMA and reports back. You don't need to know Python.
     ```bash
     curl -LsSf https://astral.sh/uv/install.sh | sh   # only if uv is missing
     uv tool install gpuma --python 3.12 \
-        --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match
+        --index https://download.pytorch.org/whl/cu129 --index-strategy unsafe-best-match
     ```
 
-    The extra index gives torch's CUDA 12.6 build, which runs on NVIDIA drivers
+    The extra index gives torch's CUDA 12.9 build, which runs on NVIDIA drivers
     from 525 on. Without it uv installs PyPI's default torch build, which needs
     driver 580 or newer.
 
@@ -72,7 +72,7 @@ installed version:
 
 ```bash
 uv tool install --upgrade gpuma --python 3.12 \
-    --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match
+    --index https://download.pytorch.org/whl/cu129 --index-strategy unsafe-best-match
 gpuma skills install
 ```
 

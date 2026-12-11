@@ -85,6 +85,7 @@ from .base import (
     AVAILABLE_ORB_MODELS,
     AVAILABLE_SEVENNET_MODELS,
 )
+
 # Re-exported for backward compatibility: these device helpers were public
 # attributes of the old flat ``gpuma.models`` module and are imported directly
 # by the test-suite and by ``gpuma.optimizer``.
@@ -94,6 +95,7 @@ from .device import (  # noqa: F401
     _setup_fairchem_device,
     _setup_orb_device,
     _setup_sevennet_device,
+    _warn_cpu_without_gpu,
 )
 from .fairchem import _load_fairchem_calculator, _load_fairchem_torchsim
 from .orb import _load_orb_calculator, _load_orb_torchsim
@@ -138,6 +140,7 @@ def load_calculator(config: Config, single_structure: bool = False):
     ValueError
         If the model name is unknown or missing.
     """
+    _warn_cpu_without_gpu(str(config.technical.device), "Optimization")
     model_type = resolve_model_type(config)
     if model_type == "orb":
         return _load_orb_calculator(config)
