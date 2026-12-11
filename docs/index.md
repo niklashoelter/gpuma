@@ -37,7 +37,7 @@ Feedback and improvements are always welcome!
 ## Installation
 
 > **Required for UMA models:**</br>
-> To access the UMA models on Hugging Face, **you must provide a token** either via the `HF_TOKEN` environment variable or via the config (direct token string or path to a file containing the token).
+> The UMA weights are gated on Hugging Face. Request access on the [facebook/UMA](https://huggingface.co/facebook/UMA) model page, then log in once with `hf auth login`, or provide the token via the `HF_TOKEN` environment variable or the config (`huggingface_token` or `huggingface_token_file`). ORB-v3, SevenNet and AIMNet2 need no token.
 
 ### Option 1: Install from PyPI (recommended)
 
@@ -62,11 +62,10 @@ considered experimental.
 > The `cu129` build runs on drivers from 525 on; the default PyPI build needs driver 580 or newer.
 
 - **Using a `uv` virtual environment**
-  ```powershell
-  # create and activate a fresh environment
+  ```bash
+  # create and activate a fresh environment (Python 3.12)
   uv venv .venv --python 3.12
-
-  # activate the environment
+  source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
   # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
   uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
@@ -76,7 +75,7 @@ considered experimental.
   ```
 
 - **Using a `conda` environment**
-  ```powershell
+  ```bash
   # create and activate a fresh environment with Python 3.12
   conda create -n gpuma-py312 python=3.12
   conda activate gpuma-py312
@@ -155,8 +154,10 @@ When a run is started from SMILES, an RDKit/MMFF force field (via nvMolKit on GP
 
 ## Troubleshooting
 - Version conflicts: gpuma pins every dependency exactly; install it into a fresh environment.
-- Fairchem/UMA: ensure network access for model downloads and optionally set or provide
-`huggingface_token` (e.g., via a token file) to access the UMA model family.
+- Fairchem/UMA: the first run downloads the model, which needs network access and a
+  Hugging Face token with access to [facebook/UMA](https://huggingface.co/facebook/UMA).
+  `gpuma doctor` checks that a token is set, not that Hugging Face accepts it; a 401 or
+  403 error on download means the token is invalid or lacks access (`hf auth whoami`).
 - ORB-v3: set `"model_type": "orb"` in the `model` section of your config.
 - SevenNet: set `"model_type": "sevennet"` in the `model` section of your
   config; multi-modal checkpoints also need a `"model_modal"` fidelity.

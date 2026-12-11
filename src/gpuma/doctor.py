@@ -224,7 +224,7 @@ def _check_hf_token(config: Config) -> Check | None:
     sources = {
         "config": config.model.get_huggingface_token(),
         "HF_TOKEN": os.environ.get("HF_TOKEN"),
-        "huggingface-cli login": _hub_token(),
+        "hf auth login": _hub_token(),
     }
     found = [name for name, token in sources.items() if token]
     if found:

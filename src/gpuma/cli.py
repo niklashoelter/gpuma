@@ -197,7 +197,8 @@ def setup_parser() -> argparse.ArgumentParser:
     parser = _Parser(
         parents=[_global_options_parser(defaults=True)],
         description=(
-            "GPUMA - Optimize molecular structures using Fairchem UMA, ORB-v3 or SevenNet models"
+            "GPUMA - Optimize molecular structures using Fairchem UMA, ORB-v3, SevenNet "
+            "or AIMNet2 models"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""

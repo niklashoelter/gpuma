@@ -38,7 +38,7 @@ Unknown fields are preserved. **Always use a config file for CLI and API calls.*
     "model_cache_dir": null,
 
     "huggingface_token": null,
-    "huggingface_token_file": "/home/hf_secret",
+    "huggingface_token_file": null,
 
     "d3_correction": false,
     "d3_functional": "PBE",
@@ -169,7 +169,7 @@ model:
   model_cache_dir: null
 
   huggingface_token: null
-  huggingface_token_file: /home/hf_secret
+  huggingface_token_file: null
 
   d3_correction: false
   d3_functional: PBE
@@ -259,7 +259,8 @@ Before calibration, torch-sim measures every system's neighbor-list edge count s
 | `uma-s-1p1` | UMA small, version 1.1 |
 | `uma-m-1p1` | UMA medium, version 1.1 |
 
-> Fairchem UMA models require a HuggingFace token for download.
+> Fairchem UMA models require a Hugging Face token with access to
+> [facebook/UMA](https://huggingface.co/facebook/UMA) for download.
 
 ### ORB-v3 (`model_type: "orb"`)
 

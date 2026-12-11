@@ -45,9 +45,9 @@ gpuma generate --smiles "c1ccccc1" --conformers 5 --output examples/example_outp
 gpuma config --create my_config.json
 gpuma config --validate examples/config.json
 
-# Verbose vs. quiet (set in config file)
-gpuma optimize --smiles "CCO" --output examples/example_output/ethanol_verbose.xyz --config examples/config.json
-gpuma ensemble --smiles "CCO" --conformers 3 --output examples/example_output/ethanol_ensemble_verbose.xyz --config examples/config.json
+# Verbose (DEBUG) or quiet (errors only) logging; overrides technical.logging_level in the config
+gpuma --verbose optimize --smiles "CCO" --output examples/example_output/ethanol_verbose.xyz --config examples/config.json
+gpuma --quiet ensemble --smiles "CCO" --conformers 3 --output examples/example_output/ethanol_ensemble_quiet.xyz --config examples/config.json
 ```
 
 ### `gpuma smiles` shorthand
@@ -221,10 +221,10 @@ key's type, default and allowed values.
 
 `gpuma doctor` checks the environment without loading a model: CUDA, the free
 memory of each GPU, whether warp and nvMolKit can use the GPU, the configured
-device, the Hugging Face token (for UMA models), the model cache and the
-installed agent skill. It prints the GPU with
-the most free memory as the recommended device and exits with 1 if any check
-fails.
+device, whether a Hugging Face token is set for UMA models (not whether Hugging
+Face accepts it), the model cache and the installed agent skill. It prints the
+GPU with the most free memory as the recommended device and exits with 1 if any
+check fails.
 
 ```bash
 gpuma doctor --config config.json

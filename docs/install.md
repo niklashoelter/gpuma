@@ -59,11 +59,10 @@ installs and the CPU backend is used.
 ### Environment setup examples
 
 - **Using a `uv` virtual environment**
-  ```powershell
+  ```bash
   # create and activate a fresh environment (Python 3.12)
   uv venv .venv --python 3.12
-
-  # activate the environment
+  source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
   # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
   uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
@@ -73,7 +72,7 @@ installs and the CPU backend is used.
   ```
 
 - **Using a `conda` environment**
-  ```powershell
+  ```bash
   # create and activate a fresh environment with Python 3.12
   conda create -n gpuma-py312 python=3.12
   conda activate gpuma-py312
@@ -86,7 +85,7 @@ installs and the CPU backend is used.
   ```
 
 > ⚠️ **Required for UMA models:**</br>
-> To access the UMA models on Hugging Face, **you must provide a token** either via the `HF_TOKEN` environment variable or via the config (direct token string or path to a file containing the token).
+> The UMA weights are gated on Hugging Face. Request access on the [facebook/UMA](https://huggingface.co/facebook/UMA) model page, then log in once with `hf auth login`, or provide the token via the `HF_TOKEN` environment variable or the config (`huggingface_token` or `huggingface_token_file`). ORB-v3, SevenNet and AIMNet2 need no token.
 
 ## Option 2: Install from source
 
@@ -95,14 +94,48 @@ installs and the CPU backend is used.
 git clone https://github.com/niklashoelter/gpuma.git
 cd gpuma
 
+# create and activate a fresh environment (Python 3.12)
+uv venv .venv --python 3.12
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
 # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
+uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
-# install using (uv) pip
+# install gpuma
 uv pip install .
-# or, without uv:
-pip install .
 
-# for development: tests, linting and docs tools, all pinned
+# or, for development: editable, with the pinned test, lint and docs tools
 uv pip install -e ".[dev]"
 ```
+
+Without uv, create the environment with `python3.12 -m venv .venv` and use `pip`
+in place of `uv pip`.
+
+## Check the installation
+
+```bash
+gpuma doctor
+```
+
+`gpuma doctor` checks the GPU, the model packages, nvMolKit and, for UMA models,
+the Hugging Face token. See [Environment checks](cli.md#environment-checks) for the full list.
+
+## Running the tests
+
+With the `dev` extra installed, from the repository root:
+
+```bash
+python -m pytest
+```
+
+The tests load real models, so the first run downloads them. GPU tests skip
+without CUDA, and a few need two GPUs. The Fairchem (UMA) tests skip unless
+`HF_TOKEN` is set to a token with access to
+[facebook/UMA](https://huggingface.co/facebook/UMA):
+
+```bash
+HF_TOKEN=hf_... python -m pytest
+```
+
+Run a subset with `python -m pytest tests/test_cli.py` or `-k <pattern>`. The
+docs build with `mkdocs build --strict`.
