@@ -357,7 +357,7 @@ def optimize_structure_batch(
 
     with timed_block("Total optimization") as tb:
         if mode == "sequential" or on_cpu:
-            if not on_cpu and mode == "batch":
+            if mode == "batch":
                 logger.warning(
                     "Batch optimization mode requires GPU, falling back to sequential mode on CPU.",
                 )

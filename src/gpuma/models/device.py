@@ -45,6 +45,16 @@ def _parse_device_string(device: str) -> str:
     return dev
 
 
+def _warn_cpu_without_gpu(device: str, task: str) -> None:
+    """Warn when ``task`` runs on the CPU while torch sees no GPU."""
+    if _parse_device_string(device) == "cpu" and not torch.cuda.is_available():
+        logger.warning(
+            "%s runs on the CPU: torch sees no CUDA GPU. This is much slower; "
+            "run `gpuma doctor` if this machine has one.",
+            task,
+        )
+
+
 def _device_for_torch(device: str) -> torch.device:
     """Convert a config device string to a :class:`torch.device`."""
     return torch.device(_parse_device_string(device))

@@ -639,6 +639,28 @@ def test_gpu_backend_runs_without_cpu_fallback(cpu_config):
     assert all(conformers for conformers in results)
 
 
+def test_gpu_fallback_to_cpu_warns(cpu_config, monkeypatch, caplog):
+    """A GPU request nvMolKit cannot serve still embeds, with a warning."""
+    import sys
+
+    monkeypatch.setitem(sys.modules, "nvmolkit.embedMolecules", None)
+    cpu_config.technical.device = "cuda"
+    with caplog.at_level("WARNING"):
+        (structure,) = generate_structures([ETHANOL], cpu_config, n_confs=FEW_CONFS)
+
+    assert structure is not None
+    assert "falling back to CPU" in caplog.text
+
+def test_cpu_without_gpu_warns(cpu_config, monkeypatch, caplog):
+    """Embedding on the CPU because torch sees no GPU says so."""
+    import torch
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    with caplog.at_level("WARNING"):
+        generate_structures([ETHANOL], cpu_config, n_confs=FEW_CONFS)
+
+    assert "torch sees no CUDA GPU" in caplog.text
+
 def test_allow_cpu_fallback_false_surfaces_gpu_failure(cpu_config):
     """With fallback disabled, an unusable GPU raises instead of degrading.
 

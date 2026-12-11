@@ -34,6 +34,16 @@ class TestOptimizeSequential:
         assert results[0].energy is not None
 
 
+def test_batch_mode_on_cpu_warns_and_runs_sequentially(orb_config, caplog):
+    """Batch mode needs a GPU; on the CPU it says it runs sequentially."""
+    orb_config.technical.device = "cpu"
+    structures = [Structure(["H", "H"], [[0, 0, 0], [0, 0, 0.74]], 0, 1) for _ in range(2)]
+    with caplog.at_level("WARNING", logger="gpuma.optimizer"):
+        results = optimize_structure_batch(structures, orb_config)
+
+    assert all(r is not None for r in results)
+    assert "falling back to sequential" in caplog.text
+
 class TestOptimizeBatch:
     """GPU-accelerated batch optimization via torch-sim."""
 
