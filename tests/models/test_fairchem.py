@@ -359,10 +359,12 @@ def test_d3_build_rejects_dispersion_included_model():
         _build_d3_dispersion_model(config, torch.device("cpu"), torch.float64, compute_stress=False)
 
 
-@pytest.mark.parametrize(("single_structure", "settings"), [(False, "batch"), (True, "default")])
+@pytest.mark.parametrize(
+    ("single_structure", "settings"), [(False, "single_point"), (True, "md_multigpu")]
+)
 @pytest.mark.parametrize("loader", ["get_predict_unit", "load_predict_unit"])
 def test_calculator_inference_settings(monkeypatch, tmp_path, loader, single_structure, settings):
-    """fairchem's default settings for one structure, "batch" for many (as torch-sim uses)."""
+    """md_multigpu for one structure, single_point for many (as torch-sim uses)."""
     from fairchem.core import pretrained_mlip
 
     seen = {}

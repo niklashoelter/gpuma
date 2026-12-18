@@ -129,6 +129,19 @@ wheels = [
 ]
 
 [[package]]
+name = "apache-tvm-ffi"
+version = "0.1.16"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2f/73/a7b59c9a7a4cc4ff232dbdf1d0faf923196eb0ccaaf8bb03dbcd978b84bb/apache_tvm_ffi-0.1.16.tar.gz", hash = "sha256:2e8926324a69779d1447f1b04d5b0268caefe7353bfa67a9aa56989d45e5aab3", size = 2365511, upload-time = "2026-11-11T11:04:37.176Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2b/76/0f9909b75f9bca6493f85ec4dec613b91232708ba2a6433d64469df73878/apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:911e1626fc37193f5cb0e1b56d17f69aca146a7b5ccf0e93793565cdb52a970e", size = 3292073, upload-time = "2026-11-11T11:03:31.649Z" },
+    { url = "https://files.pythonhosted.org/packages/11/96/75b880600840a528d1e7b0fc19627198fb2cafd876495849723fdd889406/apache_tvm_ffi-0.1.16-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:30e63c6fee0028fb0458253752ffe31a7b27f123589edaabdc9132e8b6cb6285", size = 3532950, upload-time = "2026-11-11T11:03:33.316Z" },
+]
+
+[[package]]
 name = "ase"
 version = "3.30.0"
 source = { registry = "https://pypi.org/simple" }
@@ -621,9 +634,10 @@ wheels = [
 
 [[package]]
 name = "fairchem-core"
-version = "2.26.0"
+version = "2.27.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "apache-tvm-ffi", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "ase" },
     { name = "ase-db-backends" },
     { name = "backoff" },
@@ -650,9 +664,9 @@ dependencies = [
     { name = "wandb" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ed/5c/8d1f060ae7fb052a2c0990d357001931ff7ce9eb340688d7bc6a4d324a32/fairchem_core-2.26.0.tar.gz", hash = "sha256:dec4e379aae95e9c43247ee40c9523b3bc1745cdd53bc0684268cfd6750f975d", size = 862614, upload-time = "2026-11-17T18:22:48.599Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b4/92/e8d44e433b9ffbff30dee3b4418a2f133a1b62fe42799244e25dad7af7a3/fairchem_core-2.27.0.tar.gz", hash = "sha256:31b8cb4e97beabcd68db2d51e229c3ce496dd3a03724155abb39a40bf852e619", size = 2683015, upload-time = "2026-12-17T15:46:29.372Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/22/2b/614b869d6aac38900b5afa1fbe81bf890e11f078a7a6d4faead3277a0c77/fairchem_core-2.26.0-py3-none-any.whl", hash = "sha256:9c22bd6926a4890778d7f0dd5cd0e9c7dde9cd61efaa217525777c6c6b98c288", size = 1064061, upload-time = "2026-11-17T18:22:46.865Z" },
+    { url = "https://files.pythonhosted.org/packages/24/61/ecf5bf14a4e659ff9bab9240087dbfcc696643a572f4becc662e1caafc60/fairchem_core-2.27.0-py3-none-any.whl", hash = "sha256:cfbfcd575b36f26c4dbcd4a9d51aac5a0a09211258ef9f5ddef3d33a08f0ce88", size = 2860131, upload-time = "2026-12-17T15:46:27.279Z" },
 ]
 
 [[package]]
@@ -878,7 +892,7 @@ requires-dist = [
     { name = "aimnet", extras = ["ase"], specifier = "==0.2.6" },
     { name = "ase", specifier = "==3.30.0" },
     { name = "build", marker = "extra == 'dev'", specifier = "==1.6.1" },
-    { name = "fairchem-core", specifier = "==2.26.0" },
+    { name = "fairchem-core", specifier = "==2.27.0" },
     { name = "hf-xet", specifier = "==1.8.2" },
     { name = "mkdocs", marker = "extra == 'dev'", specifier = "==1.6.1" },
     { name = "mkdocs-llmstxt", marker = "extra == 'dev'", specifier = "==0.5.1" },
@@ -1722,15 +1736,6 @@ wheels = [
 ]
 
 [[package]]
-name = "nvidia-cuda-nvdisasm"
-version = "13.5.76"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/c9/be4e507b707d9d8f6895d000fd807de5718d683916e178139e5a84f55522/nvidia_cuda_nvdisasm-13.5.76-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:f6e22737afa228b6db22cb91d3208c16b9abaf24c1b099d28ef49110722a65e8", size = 5194014, upload-time = "2026-12-07T17:04:48.015Z" },
-    { url = "https://files.pythonhosted.org/packages/2d/4b/a63927bfdef97f4bd5e37deb2da82b46e3eb72b6631fee96c0e9618d4b9b/nvidia_cuda_nvdisasm-13.5.76-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:e727f00404f8b6a31f9d26b41b60b675f52074a1dccf1e8a13a01e3356185e59", size = 5145816, upload-time = "2026-12-07T17:04:41.328Z" },
-]
-
-[[package]]
 name = "nvidia-cuda-nvrtc-cu12"
 version = "12.9.86"
 source = { registry = "https://pypi.org/simple" }
@@ -1842,63 +1847,56 @@ wheels = [
 
 [[package]]
 name = "nvidia-cutlass-dsl"
-version = "4.7.1"
+version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "nvidia-cutlass-dsl-libs-base" },
     { name = "nvidia-cutlass-dsl-libs-cu12" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/af/ef/903dab832a19e0f1d798c9acc96edbda5dfb29f2e030b46e163946555817/nvidia_cutlass_dsl-4.7.1-py3-none-any.whl", hash = "sha256:765850c74868a0b5a02fefbfc1b380842b64e5f7a1c8b1655e322a3b14c01726", size = 10460, upload-time = "2026-08-26T03:11:56.593Z" },
+    { url = "https://files.pythonhosted.org/packages/46/15/3a1adbb7b4b04207287a8cf38afb15d26ae5da78ab2cea4941e35d82bfe0/nvidia_cutlass_dsl-4.9.0-py3-none-any.whl", hash = "sha256:ebe9d83514f2316f826fa948bdcd19255101ad36458a2965426298b5d0430190", size = 10584, upload-time = "2026-12-02T05:43:54.244Z" },
 ]
 
 [[package]]
 name = "nvidia-cutlass-dsl-libs-base"
-version = "4.7.1"
+version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-python" },
-    { name = "numpy" },
-    { name = "nvidia-cuda-nvdisasm" },
+    { name = "cuda-bindings" },
     { name = "nvidia-cutlass-dsl-libs-core" },
-    { name = "protobuf" },
+    { name = "packaging" },
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9f/6e/5d3f67caba70fe9a5cc21b845d2be35d88049da536185196a2644b0d461c/nvidia_cutlass_dsl_libs_base-4.7.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:e86c55a5010a7edfc067648a75cb29d0c5bd67d75210168cf507b0d0e4d15ba7", size = 3329548, upload-time = "2026-08-26T02:53:14.176Z" },
-    { url = "https://files.pythonhosted.org/packages/55/b5/af332a4dbb0dba45828994d9789d1969dfecca006a6221cd8b92e4825d3f/nvidia_cutlass_dsl_libs_base-4.7.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:c2b67dacabfc905e4d132784fe4848647f40b0b97b1cdde3ce4a482642536b84", size = 2832971, upload-time = "2026-08-26T02:53:52.164Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/34/b161a6b24f1ba524a833e96e2a2032a435cb08b309edccff3ee5770ed427/nvidia_cutlass_dsl_libs_base-4.9.0-py3-none-any.whl", hash = "sha256:f2f29db76534b99479ecba584fdcb5ecc487d568270bb1cee09c9e66bc755341", size = 592193, upload-time = "2026-12-02T05:08:30.393Z" },
 ]
 
 [[package]]
 name = "nvidia-cutlass-dsl-libs-core"
-version = "4.7.1"
+version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-python" },
-    { name = "numpy" },
-    { name = "nvidia-cuda-nvdisasm" },
-    { name = "protobuf" },
+    { name = "cuda-bindings" },
+    { name = "packaging" },
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6b/14/b669cc890f7fd74008d7bc52f493d0a7ff256de10f3941c6676249419c07/nvidia_cutlass_dsl_libs_core-4.7.1-py3-none-any.whl", hash = "sha256:c65662abc9ab18fd997c57547895736928e559f4624bbe2aa1aa91418ea014ca", size = 1235214, upload-time = "2026-08-26T02:50:56.241Z" },
+    { url = "https://files.pythonhosted.org/packages/df/06/b8b8f0e3ef697589ef777954385e809bfe27105acc8ae1289edf6e01e9ac/nvidia_cutlass_dsl_libs_core-4.9.0-py3-none-any.whl", hash = "sha256:7aafb8bb71fe9181a2e8643440acf8ef69923e91867c4f875d80aff5433a6eca", size = 2019243, upload-time = "2026-12-02T05:07:56.701Z" },
 ]
 
 [[package]]
 name = "nvidia-cutlass-dsl-libs-cu12"
-version = "4.7.1"
+version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-python" },
-    { name = "numpy" },
-    { name = "nvidia-cuda-nvdisasm" },
+    { name = "cuda-bindings" },
     { name = "nvidia-cutlass-dsl-libs-base" },
-    { name = "protobuf" },
+    { name = "packaging" },
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/36/c1/e1202a7d8e3ce5fbb430f1123fd8109e92785a5d18a8749ca8f199318fde/nvidia_cutlass_dsl_libs_cu12-4.7.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:f57a3955c17b7dcd5472aa47c46513e5f3914e1325fc308afca1b9063a8f897b", size = 87255991, upload-time = "2026-08-26T02:59:54.308Z" },
-    { url = "https://files.pythonhosted.org/packages/94/39/d847abeeb9a4ced8e11b30b401564c74c692ac9609f5bd921ed9d0a32f43/nvidia_cutlass_dsl_libs_cu12-4.7.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:c8a0f93a1cde41404696b3194dd1f589c6f3a7b426bcabe97845f8fe96f949f5", size = 88679788, upload-time = "2026-08-26T03:00:32.28Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/45/7b56079dc918f9f7b2c884bea2c42082ce699ce4acf62c7ac79f8f8540e5/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:65a0ac53898ae033907b58320d0b4e82f2c84d1ae707574174090aa78d8735d3", size = 121680138, upload-time = "2026-12-02T05:12:19.882Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/84/f1cc55ac2925dfa072af66ddc305d229a1d2ef0dfd920f6f35254a5b6017/nvidia_cutlass_dsl_libs_cu12-4.9.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:535f90953d36af704b72ed77259dba93664c1148070975686d1d32aa6acd8b57", size = 125273519, upload-time = "2026-12-02T05:12:51.202Z" },
 ]
 
 [[package]]

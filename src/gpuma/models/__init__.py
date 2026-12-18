@@ -124,8 +124,8 @@ def load_calculator(config: Config, single_structure: bool = False):
     config : Config
         GPUMA configuration object.
     single_structure : bool
-        The calculator serves one structure only; Fairchem then uses its default
-        inference settings instead of "batch".
+        The calculator serves one structure only; Fairchem then uses the
+        "md_multigpu" inference settings instead of "single_point".
 
     Returns
     -------

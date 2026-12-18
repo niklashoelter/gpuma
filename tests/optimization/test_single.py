@@ -52,7 +52,7 @@ class TestOptimizeSingleStructure:
 
 
 def test_single_structure_requests_single_structure_calculator(monkeypatch, methane):
-    """One structure gets fairchem's default settings; a sequential run keeps "batch"."""
+    """One structure gets md_multigpu; a sequential run keeps single_point."""
     from gpuma import optimizer as opt
 
     requested = []

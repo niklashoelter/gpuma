@@ -227,7 +227,7 @@ def optimize_single_structure(
         Defaults to :func:`load_config_from_file` if not provided.
     calculator : optional
         Pre-loaded ASE calculator. If ``None``, one is loaded (and cached) for a
-        single structure, so Fairchem uses its default inference settings.
+        single structure, so Fairchem uses its "md_multigpu" inference settings.
 
     Returns
     -------
