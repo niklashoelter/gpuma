@@ -698,6 +698,9 @@ def _generate(
         return results
 
     if gpu_ids is None:
+        from ..models.device import _warn_cpu_without_gpu
+
+        _warn_cpu_without_gpu(str(config.technical.device), "Conformer generation")
         out = _embed_cpu(
             prepared,
             n_confs,

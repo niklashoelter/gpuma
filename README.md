@@ -61,32 +61,31 @@ considered experimental.
 > get the install command for your platform and CUDA version. Keep
 > `torch==2.13.0`, which gpuma pins, and only change the `cuXXX` index, e.g.:
 > ```bash
-> pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+> pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 > ```
-> The `cu126` build runs on drivers from 525 on; the default PyPI build needs driver 580 or newer.
+> The `cu129` build runs on drivers from 525 on; the default PyPI build needs driver 580 or newer.
 
 - **Using a `uv` virtual environment**
-  ```powershell
+  ```bash
   # create and activate a fresh environment (Python 3.12)
   uv venv .venv --python 3.12
-
-  # activate the environment
+  source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
   # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-  uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  uv pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
   # install gpuma from PyPI inside the environment
   uv pip install gpuma
   ```
 
 - **Using a `conda` environment**
-  ```powershell
+  ```bash
   # create and activate a fresh environment with Python 3.12
   conda create -n gpuma-py312 python=3.12
   conda activate gpuma-py312
 
   # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-  pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+  pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
   # install gpuma from PyPI inside the environment
   pip install gpuma
@@ -94,7 +93,7 @@ considered experimental.
 
 > **GPU conformer embedding:** SMILES → 3D conversion can run on the GPU via
 > [nvMolKit](https://nvidia-bionemo.github.io/nvMolKit/), which is a core
-> dependency and installs automatically with GPUMA (it pins `rdkit==2026.3.1`
+> dependency and installs automatically with GPUMA (it pins `rdkit==2026.9.2`
 > to match the RDKit build it is linked against). The backend is selected by
 > `technical.device` in the config, as everywhere else in GPUMA: a CUDA device
 > uses nvMolKit, otherwise the CPU (morfeus) backend is used and results stay
@@ -110,7 +109,7 @@ git clone https://github.com/niklashoelter/gpuma.git
 cd gpuma
 
 # install PyTorch 2.13.0 with CUDA support (keep the version, pick the cuXXX index for your driver)
-pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
 
 # install using (uv) pip
 uv pip install .
@@ -142,7 +141,7 @@ Also check the [examples/](examples) folder in the repository for sample config 
 - [examples/example_dispersion.py](examples/example_dispersion.py) – DFT-D3(BJ) correction with Fairchem and ORB (single + batch)
 
 > **Required for UMA models:**</br>
-> To access the UMA models on Hugging Face, **you must provide a token** either via the `HF_TOKEN` environment variable or via the config (direct token string or path to a file containing the token).
+> The UMA weights are gated on Hugging Face. Request access on the [facebook/UMA](https://huggingface.co/facebook/UMA) model page, then log in once with `hf auth login`, or provide the token via the `HF_TOKEN` environment variable or the config (`huggingface_token` or `huggingface_token_file`). ORB-v3, SevenNet and AIMNet2 need no token.
 
 ## Using with AI agents
 
@@ -187,8 +186,10 @@ Please refer to the documentation and examples for detailed usage examples and A
 When a run is started from SMILES, an RDKit/MMFF force field (via nvMolKit on GPU or the morfeus library on CPU) is used to generate an initial structure. Spin is not taken into account during this step, so the initial estimated geometries can be incorrect. When the MLIP models are applied subsequently, the structure can sometimes be optimized to a maximum rather than a minimum because the model is not provided with Hessian matrices. This behavior only affects runs originating from SMILES; it does not occur with better starting geometries (e.g., when starting from XYZ files).
 
 ## Troubleshooting
-- Fairchem/UMA: ensure network access for model downloads and optionally set or provide
-`huggingface_token` (e.g., via a token file) to access the UMA model family.
+- Fairchem/UMA: the first run downloads the model, which needs network access and a
+  Hugging Face token with access to [facebook/UMA](https://huggingface.co/facebook/UMA).
+  `gpuma doctor` checks that a token is set, not that Hugging Face accepts it; a 401 or
+  403 error on download means the token is invalid or lacks access (`hf auth whoami`).
 - ORB-v3: models are downloaded automatically on first use.
 - SevenNet: models are downloaded automatically on first use; multi-modal
   checkpoints (e.g. `7net-omni`, `7net-mf-ompa`) also require a

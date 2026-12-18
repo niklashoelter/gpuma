@@ -92,3 +92,32 @@ class TestSetupFairchemDevice:
     def test_cuda_with_index(self):
         """'cuda:0' calls set_device and returns plain 'cuda'."""
         assert _setup_fairchem_device("cuda:0") == "cuda"
+
+
+def _orb_cpu_config():
+    from gpuma.config import Config
+
+    return Config({
+        "model": {"model_type": "orb", "model_name": "orb_v3_direct_omol"},
+        "technical": {"device": "cpu"},
+    })
+
+
+class TestCpuWithoutGpuWarning:
+    """A run that lands on the CPU because torch sees no GPU says so."""
+
+    def test_model_on_cpu_without_gpu_warns(self, monkeypatch, caplog):
+        from gpuma.models import load_calculator
+
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+        with caplog.at_level("WARNING", logger="gpuma.models.device"):
+            load_calculator(_orb_cpu_config())
+        assert "torch sees no CUDA GPU" in caplog.text
+
+    @requires_gpu
+    def test_explicit_cpu_with_gpu_is_quiet(self, caplog):
+        from gpuma.models import load_calculator
+
+        with caplog.at_level("WARNING", logger="gpuma.models.device"):
+            load_calculator(_orb_cpu_config())
+        assert "torch sees no CUDA GPU" not in caplog.text

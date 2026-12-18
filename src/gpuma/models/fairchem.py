@@ -24,11 +24,11 @@ logger = logging.getLogger(__name__)
 
 
 def _inference_settings(single_structure: bool) -> str:
-    """Return fairchem's default settings for one structure, else "batch" (as torch-sim uses).
+    """Return "md_multigpu" for one structure, else "single_point" (as torch-sim uses).
 
-    The default settings are faster but drop their compiled model at every new composition.
+    md_multigpu is faster but drops its compiled model at every new composition.
     """
-    return "default" if single_structure else "batch"
+    return "md_multigpu" if single_structure else "single_point"
 
 
 def _require_omol(predictor: Any) -> None:
@@ -41,7 +41,7 @@ def _require_omol(predictor: Any) -> None:
 def _load_fairchem_calculator(config: Config, single_structure: bool = False) -> Any:
     """Load a ``FAIRChemCalculator`` from a pretrained UMA model.
 
-    ``single_structure`` selects fairchem's default inference settings instead of "batch".
+    ``single_structure`` selects the "md_multigpu" inference settings instead of "single_point".
 
     When ``config.model.d3_correction`` is True the calculator is wrapped
     with :class:`_FairchemD3Calculator`, which adds DFT-D3(BJ) energy and

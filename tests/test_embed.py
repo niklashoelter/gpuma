@@ -1,14 +1,17 @@
 """Tests for batched SMILES -> 3D structure generation.
 
 No mocking — real RDKit and morfeus throughout, matching the rest of the suite.
-Tests pin ``device="cpu"`` and pass a small ``n_confs`` so they stay fast: the
-default CONF_BUDGET generates 50-300 conformers per molecule, which is far more
-work than any of these assertions need.
+Tests pin ``device="cpu"`` (apart from one nvMolKit check) and pass a small
+``n_confs`` so they stay fast: the default CONF_BUDGET generates 50-300
+conformers per molecule, which is far more work than any of these assertions
+need.
 """
 
 import copy
 
+import numpy as np
 import pytest
+from conftest import DEVICE, requires_gpu
 
 from gpuma.config import Config, load_config_from_file
 from gpuma.conformer_generation.embed import (
@@ -359,7 +362,7 @@ def test_generate_ensembles_keep_all_is_reproducible(cpu_config):
     assert len(first) == len(second)
     for a, b in zip(first, second, strict=True):
         assert a.symbols == b.symbols
-        assert a.coordinates == pytest.approx(b.coordinates)
+        assert np.array(a.coordinates) == pytest.approx(np.array(b.coordinates))
 
 
 def test_generate_ensembles_keep_all_first_agrees_with_generate_structures(cpu_config):
@@ -369,7 +372,7 @@ def test_generate_ensembles_keep_all_first_agrees_with_generate_structures(cpu_c
     (ensemble,) = generate_ensembles([ETHANOL], None, cpu_config, **kwargs)
 
     assert single.symbols == ensemble[0].symbols
-    assert single.coordinates == pytest.approx(ensemble[0].coordinates)
+    assert np.array(single.coordinates) == pytest.approx(np.array(ensemble[0].coordinates))
 
 
 # ---------------------------------------------------------------------------
@@ -545,7 +548,7 @@ def test_prune_symmetry_is_off_by_default(cpu_config):
 
     assert len(absent) == len(explicit)
     for one, other in zip(absent, explicit, strict=True):
-        assert one.coordinates == pytest.approx(other.coordinates)
+        assert np.array(one.coordinates) == pytest.approx(np.array(other.coordinates))
 
 
 def test_prune_symmetry_keeps_the_lowest_energy_conformer_first(cpu_config):
@@ -558,7 +561,7 @@ def test_prune_symmetry_keeps_the_lowest_energy_conformer_first(cpu_config):
         [ROTOR_RICH], None, cpu_config, prune_symmetry=True, **kwargs
     )
 
-    assert symmetric[0].coordinates == pytest.approx(unpruned[0].coordinates)
+    assert np.array(symmetric[0].coordinates) == pytest.approx(np.array(unpruned[0].coordinates))
 
 
 def test_prune_symmetry_survivors_are_a_subsequence_of_the_ensemble(cpu_config):
@@ -577,7 +580,7 @@ def test_prune_symmetry_survivors_are_a_subsequence_of_the_ensemble(cpu_config):
             next(
                 i
                 for i, candidate in enumerate(unpruned)
-                if candidate.coordinates == pytest.approx(structure.coordinates)
+                if np.array(candidate.coordinates) == pytest.approx(np.array(structure.coordinates))
             )
         )
     assert positions == sorted(positions)
@@ -624,6 +627,39 @@ def test_cuda_request_falls_back_to_cpu_when_unavailable(cpu_config):
     assert isinstance(structure, Structure)
     assert structure.n_atoms == 9
 
+
+@requires_gpu
+def test_gpu_backend_runs_without_cpu_fallback(cpu_config):
+    """nvMolKit embeds and minimizes (MMFF94 and UFF) on the GPU."""
+    cpu_config.technical.device = DEVICE
+    results = generate_ensembles(
+        [ETHANOL, UFF_ONLY], 3, cpu_config, n_confs=8, allow_cpu_fallback=False
+    )
+
+    assert all(conformers for conformers in results)
+
+
+def test_gpu_fallback_to_cpu_warns(cpu_config, monkeypatch, caplog):
+    """A GPU request nvMolKit cannot serve still embeds, with a warning."""
+    import sys
+
+    monkeypatch.setitem(sys.modules, "nvmolkit.embedMolecules", None)
+    cpu_config.technical.device = "cuda"
+    with caplog.at_level("WARNING"):
+        (structure,) = generate_structures([ETHANOL], cpu_config, n_confs=FEW_CONFS)
+
+    assert structure is not None
+    assert "falling back to CPU" in caplog.text
+
+def test_cpu_without_gpu_warns(cpu_config, monkeypatch, caplog):
+    """Embedding on the CPU because torch sees no GPU says so."""
+    import torch
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    with caplog.at_level("WARNING"):
+        generate_structures([ETHANOL], cpu_config, n_confs=FEW_CONFS)
+
+    assert "torch sees no CUDA GPU" in caplog.text
 
 def test_allow_cpu_fallback_false_surfaces_gpu_failure(cpu_config):
     """With fallback disabled, an unusable GPU raises instead of degrading.

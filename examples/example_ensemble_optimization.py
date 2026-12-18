@@ -42,8 +42,7 @@ def example_ensemble_from_smiles():
         config=config,
     )
 
-    print("  Ensemble optimization successful!")
-    print(f"  Generated conformers: {len(results)}")
+    print(f"  Optimized conformers: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Conformer {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -64,8 +63,7 @@ def example_batch_from_multi_xyz():
         config=config,
     )
 
-    print("  Batch optimization successful!")
-    print(f"  Successfully optimized: {len(results)}")
+    print(f"  Optimized structures: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Structure {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -86,8 +84,7 @@ def example_batch_from_xyz_directory():
     comments = [f"Optimized structure {i + 1} from directory" for i in range(len(results))]
     gpuma.save_multi_xyz(results, output_file, comments)
 
-    print("  Batch optimization successful!")
-    print(f"  Successfully optimized: {len(results)}")
+    print(f"  Optimized structures: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Structure {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -120,8 +117,7 @@ def example_ensemble_from_smiles_orb():
         config=config,
     )
 
-    print("  ORB-v3 batch ensemble optimization successful!")
-    print(f"  Generated conformers: {len(results)}")
+    print(f"  Optimized conformers: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Conformer {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -142,8 +138,7 @@ def example_batch_from_multi_xyz_orb():
         config=config,
     )
 
-    print("  ORB-v3 batch optimization from multi-XYZ successful!")
-    print(f"  Successfully optimized: {len(results)}")
+    print(f"  Optimized structures: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Structure {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -163,8 +158,7 @@ def example_batch_from_xyz_directory_orb():
         config=config,
     )
 
-    print("  ORB-v3 batch optimization from directory successful!")
-    print(f"  Successfully optimized: {len(results)}")
+    print(f"  Optimized structures: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Structure {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -192,8 +186,7 @@ def example_ensemble_from_smiles_orb_sequential():
         config=config,
     )
 
-    print("  ORB-v3 sequential ensemble optimization successful!")
-    print(f"  Generated conformers: {len(results)}")
+    print(f"  Optimized conformers: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Conformer {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -220,8 +213,7 @@ def example_ensemble_from_smiles_aimnet():
         config=config,
     )
 
-    print("  AIMNet2 batch ensemble optimization successful!")
-    print(f"  Generated conformers: {len(results)}")
+    print(f"  Optimized conformers: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Conformer {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")
@@ -244,8 +236,7 @@ def example_batch_from_multi_xyz_aimnet_nse():
         config=config,
     )
 
-    print("  AIMNet2-NSE batch optimization from multi-XYZ successful!")
-    print(f"  Successfully optimized: {len(results)}")
+    print(f"  Optimized structures: {len(results)}")
     for i, s in enumerate(results):
         print(f"  Structure {i + 1}: {s.energy:.6f} eV")
     print(f"  Output saved to: {output_file}")

@@ -61,7 +61,7 @@ def test_old_driver_names_torch_build(no_cuda, monkeypatch):
     monkeypatch.setattr(torch.version, "cuda", "13.0")
     monkeypatch.setattr(torch.cuda, "init", init)
     check = _by_name(run_checks(_orb("cuda")))["cuda"]
-    assert "driver is too old" in check.detail and "cu126" in check.hint
+    assert "driver is too old" in check.detail and "cu129" in check.hint
     assert "--force-reinstall" in check.hint and "--reinstall-package torch" in check.hint
 
 
@@ -72,7 +72,7 @@ def test_old_driver_with_cuda12_build_suggests_driver_update(no_cuda, monkeypatc
     monkeypatch.setattr(torch.version, "cuda", "12.6")
     monkeypatch.setattr(torch.cuda, "init", init)
     check = _by_name(run_checks(_orb("cuda")))["cuda"]
-    assert "driver is too old" in check.detail and "cu126" not in check.hint
+    assert "driver is too old" in check.detail and "cu129" not in check.hint
     assert check.hint.startswith("Update the NVIDIA driver")
 
 
@@ -170,3 +170,28 @@ def test_warp_with_gpu_is_ok(two_gpus, monkeypatch):
 
 def test_warp_check_skipped_without_cuda(no_cuda):
     assert "warp" not in _by_name(run_checks(_orb("cpu")))
+
+
+def _fake_nvmolkit(monkeypatch, loads):
+    import sys
+    import types
+
+    monkeypatch.setitem(sys.modules, "nvmolkit", types.ModuleType("nvmolkit"))
+    embed = types.ModuleType("nvmolkit.embedMolecules") if loads else None
+    monkeypatch.setitem(sys.modules, "nvmolkit.embedMolecules", embed)
+
+
+def test_nvmolkit_that_does_not_load_warns(two_gpus, monkeypatch):
+    _fake_nvmolkit(monkeypatch, loads=False)
+    check = _by_name(run_checks(_orb("cuda:1")))["nvmolkit"]
+    assert check.status == "warn" and "CPU" in check.detail
+    assert "cu129" in check.hint and "--reinstall-package torch" in check.hint
+
+
+def test_nvmolkit_that_loads_is_ok(two_gpus, monkeypatch):
+    _fake_nvmolkit(monkeypatch, loads=True)
+    assert _by_name(run_checks(_orb("cuda:1")))["nvmolkit"].status == "ok"
+
+
+def test_nvmolkit_check_skipped_without_cuda(no_cuda):
+    assert "nvmolkit" not in _by_name(run_checks(_orb("cpu")))
